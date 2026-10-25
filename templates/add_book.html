@@ -1,0 +1,20 @@
+
+{% extends "base.html" %}
+{% block title %}Add New Book | LibraHub{% endblock %}
+{% block content %}
+<header class="page-header"><div><p class="eyebrow">CATALOG MANAGEMENT</p><h1>Add New Book</h1><p class="subheading">Enter the details to add a new book to the library.</p></div><a class="btn btn-outline" href="{{ url_for('books') }}">← Back to books</a></header>
+<section class="panel form-panel">
+<form method="post" class="book-form">
+  <div class="field"><label for="title">Book Title *</label><input id="title" name="title" required value="{{ book.title if book else form.get('title','') }}" placeholder="Enter book title"></div>
+  <div class="field"><label for="author">Author *</label><input id="author" name="author" required value="{{ book.author if book else form.get('author','') }}" placeholder="Enter author name"></div>
+  <div class="field"><label for="isbn">ISBN</label><input id="isbn" name="isbn" value="{{ book.isbn if book else form.get('isbn','') }}" placeholder="Enter ISBN (optional)"></div>
+  <div class="field"><label for="category">Category</label><select id="category" name="category"><option value="">Select category</option>{% for c in ['Computer Science','Electronics','Fiction','Non-fiction','Mathematics','Science','Engineering','History','General'] %}<option value="{{ c }}" {% if (book and book.category == c) or (not book and form.get('category') == c) %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="publisher">Publisher</label><input id="publisher" name="publisher" value="{{ book.publisher if book else form.get('publisher','') }}" placeholder="Enter publisher"></div>
+  <div class="field"><label for="year">Publication Year</label><input id="year" name="year" type="number" min="0" max="2100" value="{{ book.year if book and book.year else form.get('year','') }}" placeholder="e.g. 2025"></div>
+  <div class="field"><label for="quantity">Quantity *</label><input id="quantity" name="quantity" type="number" min="1" required value="{{ book.total_copies if book else form.get('quantity','1') }}"></div>
+  <div class="field"><label for="shelf">Shelf / Location</label><input id="shelf" name="shelf" value="{{ book.shelf if book else form.get('shelf','') }}" placeholder="e.g. A1, B2"></div>
+  <div class="field field-wide"><label for="description">Description (optional)</label><textarea id="description" name="description" rows="3" placeholder="Enter a short description...">{{ book.description if book else form.get('description','') }}</textarea></div>
+  <div class="form-actions"><a class="btn btn-outline" href="{{ url_for('books') }}">Cancel</a><button class="btn btn-primary" type="submit">＋ Add Book</button></div>
+</form>
+</section>
+{% endblock %}

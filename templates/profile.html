@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Admin Profile | LibraHub{% endblock %}
+{% block content %}
+<header class="page-header"><div><p class="eyebrow">ADMINISTRATION</p><h1>Admin Profile</h1><p class="subheading">Administrator account information.</p></div><a class="btn btn-outline" href="{{ url_for('settings') }}">← Settings</a></header>
+<section class="panel profile-panel"><div class="avatar">A</div><h2>{{ admin.username }}</h2><span class="badge green-badge">{{ admin.role }}</span><div class="profile-details"><p><span>Username</span><b>{{ admin.username }}</b></p><p><span>Email</span><b>{{ admin.email }}</b></p><p><span>Authentication</span><b>Fixed admin credentials</b></p></div><a class="btn btn-primary" href="{{ url_for('change_password') }}">Password Settings</a></section>
+{% endblock %}

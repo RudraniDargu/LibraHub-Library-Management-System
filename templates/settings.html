@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Settings | LibraHub{% endblock %}
+{% block content %}
+<header class="page-header"><div><p class="eyebrow">PREFERENCES</p><h1>Settings</h1><p class="subheading">Manage library information and admin access.</p></div></header>
+<section class="panel">
+  <div class="settings-tabs"><span class="selected">Library Information</span><a href="{{ url_for('profile') }}">Admin Profile</a><a href="{{ url_for('change_password') }}">Password</a></div>
+  <form method="post" class="settings-form">
+    <div class="field"><label for="library_name">Library Name</label><input id="library_name" name="library_name" value="{{ details.library_name }}" required></div>
+    <div class="field"><label for="contact_email">Contact Email</label><input id="contact_email" name="contact_email" type="email" value="{{ details.contact_email }}" placeholder="library@example.com"></div>
+    <div class="field field-wide"><label for="address">Address</label><textarea id="address" name="address" rows="3">{{ details.address }}</textarea></div>
+    <div class="field"><label for="contact_number">Contact Number</label><input id="contact_number" name="contact_number" value="{{ details.contact_number }}" placeholder="Contact number"></div>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">▣ Save Changes</button></div>
+  </form>
+  <p class="notice">In this starter version, settings are kept in the browser session and are not saved permanently to MongoDB.</p>
+</section>
+{% endblock %}

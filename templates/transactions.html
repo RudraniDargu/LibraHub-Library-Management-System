@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Transactions | LibraHub{% endblock %}
+{% block content %}
+<header class="page-header"><div><p class="eyebrow">CIRCULATION MANAGEMENT</p><h1>Book Transactions</h1><p class="subheading">Issue books to members and record returns.</p></div></header>
+<section class="panel">
+  <div class="panel-heading"><div><h2>Issue a Book</h2><p>Loan period: 14 days</p></div></div>
+  {% if members and books %}
+  <form method="post" class="issue-form">
+    <input type="hidden" name="action" value="issue">
+    <div class="field"><label for="member_id">Member *</label><select id="member_id" name="member_id" required><option value="">Select member</option>{% for m in members %}<option value="{{ m._id }}">{{ m.name }} ({{ m.member_id }})</option>{% endfor %}</select></div>
+    <div class="field"><label for="book_id">Available Book *</label><select id="book_id" name="book_id" required><option value="">Select book</option>{% for b in books %}<option value="{{ b._id }}">{{ b.title }} — {{ b.available_copies }} available</option>{% endfor %}</select></div>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">Issue Book</button></div>
+  </form>
+  {% else %}<p class="notice">To issue a book, add at least one member and one available book first.</p>{% endif %}
+</section>
+<section class="panel">
+  <div class="panel-heading"><div><h2>Transaction History</h2><p>Issued and returned books</p></div>
+    <div class="filter-tabs"><a class="{{ 'selected' if status == 'All' else '' }}" href="{{ url_for('transactions', status='All') }}">All</a><a class="{{ 'selected' if status == 'Issued' else '' }}" href="{{ url_for('transactions', status='Issued') }}">Issued</a><a class="{{ 'selected' if status == 'Returned' else '' }}" href="{{ url_for('transactions', status='Returned') }}">Returned</a></div>
+  </div>
+  {% if transactions %}<div class="table-wrap"><table><thead><tr><th>#</th><th>Member Name</th><th>Book Title</th><th>Issue Date</th><th>Due Date</th><th>Return Date</th><th>Status</th><th>Action</th></tr></thead><tbody>
+  {% for t in transactions %}<tr><td>{{ loop.index }}</td><td class="strong">{{ t.member_name }}</td><td>{{ t.book_title }}</td><td>{{ t.issue_date.strftime('%d %b %Y') if t.issue_date else '—' }}</td><td>{{ t.due_date.strftime('%d %b %Y') if t.due_date else '—' }}</td><td>{{ t.return_date.strftime('%d %b %Y') if t.return_date else '—' }}</td><td><span class="badge {{ 'orange-badge' if t.status == 'Issued' else 'green-badge' }}">{{ t.status }}</span></td><td>{% if t.status == 'Issued' %}<form method="post"><input type="hidden" name="action" value="return"><input type="hidden" name="transaction_id" value="{{ t._id }}"><button class="btn btn-small btn-outline" type="submit">Return</button></form>{% else %}—{% endif %}</td></tr>{% endfor %}
+  </tbody></table></div>{% else %}<div class="empty-state"><h3>No transactions yet</h3><p>Issue a book to start tracking transactions.</p></div>{% endif %}
+</section>
+{% endblock %}

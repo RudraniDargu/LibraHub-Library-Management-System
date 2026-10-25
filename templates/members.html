@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Members | LibraHub{% endblock %}
+{% block content %}
+<header class="page-header"><div><p class="eyebrow">MEMBER MANAGEMENT</p><h1>Library Members</h1><p class="subheading">Register and manage library members.</p></div></header>
+<section class="panel">
+  <div class="panel-heading"><div><h2>Add a Member</h2><p>Enter member details below.</p></div></div>
+  <form method="post" class="member-form">
+    <div class="field"><label for="name">Full Name *</label><input id="name" name="name" required placeholder="Enter member name"></div>
+    <div class="field"><label for="member_id">Roll / Member Number *</label><input id="member_id" name="member_id" required placeholder="e.g. 220101"></div>
+    <div class="field"><label for="department">Department</label><input id="department" name="department" placeholder="e.g. Electronics"></div>
+    <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="name@example.com"></div>
+    <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" placeholder="Phone number"></div>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">＋ Add Member</button></div>
+  </form>
+</section>
+<section class="panel">
+  <div class="panel-heading"><div><h2>All Members</h2><p>{{ members|length }} member(s) shown</p></div></div>
+  <form class="toolbar" method="get"><input type="search" name="search" value="{{ search }}" placeholder="Search by name, roll number or email..."><button class="btn btn-dark" type="submit">Search</button></form>
+  {% if members %}<div class="table-wrap"><table><thead><tr><th>#</th><th>Name</th><th>Roll / Member No.</th><th>Department</th><th>Email</th><th>Phone</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+  {% for member in members %}<tr><td>{{ loop.index }}</td><td class="strong">{{ member.name }}</td><td>{{ member.member_id }}</td><td>{{ member.department or '—' }}</td><td>{{ member.email or '—' }}</td><td>{{ member.phone or '—' }}</td><td><span class="badge green-badge">{{ member.status or 'Active' }}</span></td><td><form method="post" action="{{ url_for('delete_member', member_id=member._id) }}" onsubmit="return confirm('Delete this member?')"><button class="icon-btn delete" type="submit" title="Delete">⌫</button></form></td></tr>{% endfor %}
+  </tbody></table></div>{% else %}<div class="empty-state"><h3>No members found</h3><p>Add your first library member above.</p></div>{% endif %}
+</section>
+{% endblock %}

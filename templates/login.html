@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Admin Login | Libra{% endblock %}
+{% block content %}
+<div class="login-layout">
+  <section class="login-photo">
+    <div class="photo-overlay"><div class="photo-mark">▤</div><h2>LibraHub</h2><p>Manage books.<br>Members.<br>Knowledge.<br>All in one place.</p></div>
+  </section>
+  <section class="login-panel">
+    <div class="login-card">
+      <div class="logo-book">▤</div>
+      <h1>LibraHub</h1>
+      <p class="muted">Admin Login</p>
+      <p class="small-muted">Access the Library Management System</p>
+      <form method="post" action="{{ url_for('login') }}" class="stack-form">
+        <label for="username">Admin Username</label>
+        <input id="username" name="username" type="text" placeholder="Enter admin username" autocomplete="username" required autofocus>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Enter password" autocomplete="current-password" required>
+        <button class="btn btn-primary btn-full" type="submit">Log In</button>
+      </form>
+      <p class="hint">Admin access only</p>
+    </div>
+  </section>
+</div>
+{% endblock %}

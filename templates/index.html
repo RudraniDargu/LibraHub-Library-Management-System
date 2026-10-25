@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Overview | LibraHub{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div><p class="eyebrow">LIBRARY ADMINISTRATION</p><h1>Welcome, Admin! 👋</h1><p class="subheading">Here's an overview of your library today.</p></div>
+  <div class="date-chip">{{ now.strftime('%A, %d %b %Y') }}<small>{{ now.strftime('%I:%M %p') }}</small></div>
+</header>
+<section class="stats-grid">
+  <article class="stat-card"><div class="stat-icon blue">▤</div><div><p>Total Book Titles</p><strong>{{ stats.total_titles }}</strong><small>{{ stats.total_copies }} total copies</small></div></article>
+  <article class="stat-card"><div class="stat-icon green">♙</div><div><p>Total Members</p><strong>{{ stats.member_count }}</strong><small>Registered members</small></div></article>
+  <article class="stat-card"><div class="stat-icon orange">⇄</div><div><p>Books Issued</p><strong>{{ stats.issued_count }}</strong><small>Currently on loan</small></div></article>
+  <article class="stat-card"><div class="stat-icon purple">▣</div><div><p>Books Available</p><strong>{{ stats.available_copies }}</strong><small>Ready to issue</small></div></article>
+</section>
+<section class="content-grid dashboard-grid">
+  <article class="panel">
+    <div class="panel-heading"><div><h2>Quick Actions</h2><p>Common library tasks</p></div></div>
+    <div class="quick-actions">
+      <a href="{{ url_for('add_book') }}" class="quick-card"><span class="quick-icon blue">＋</span><b>Add a book</b><small>Add new titles to the catalog</small></a>
+      <a href="{{ url_for('members') }}" class="quick-card"><span class="quick-icon green">♙</span><b>Register member</b><small>Create a member record</small></a>
+      <a href="{{ url_for('transactions') }}" class="quick-card"><span class="quick-icon orange">⇄</span><b>Issue / return</b><small>Manage book circulation</small></a>
+      <a href="{{ url_for('books') }}" class="quick-card"><span class="quick-icon purple">▤</span><b>Browse books</b><small>Search and manage books</small></a>
+    </div>
+  </article>
+  <article class="panel">
+    <div class="panel-heading"><div><h2>Book Availability</h2><p>Current copy status</p></div></div>
+    
+<div class="availability">
+  <div class="availability-ring">
+    <canvas
+      id="bookAvailabilityChart"
+      data-available="{{ stats.available_copies }}"
+      data-issued="{{ stats.issued_count }}"
+      aria-label="Book availability chart">
+    </canvas>
+  </div>
+
+  <div class="legend">
+    <p><i class="dot available"></i> Available
+      <b>{{ stats.available_copies }}</b>
+    </p>
+    <p><i class="dot issued"></i> Issued
+      <b>{{ stats.issued_count }}</b>
+    </p>
+    <p><i class="dot total"></i> Total copies
+      <b>{{ stats.total_copies }}</b>
+    </p>
+  </div>
+</div>
+
+  </article>
+</section>
+<section class="panel">
+  <div class="panel-heading"><div><h2>Recently Added Books</h2><p>Your latest catalog entries</p></div><a class="btn btn-outline" href="{{ url_for('books') }}">View all →</a></div>
+  {% if recent_books %}
+  <div class="table-wrap"><table><thead><tr><th>Title</th><th>Author</th><th>Category</th><th>Total</th><th>Available</th><th>Status</th></tr></thead><tbody>
+  {% for book in recent_books %}<tr><td class="strong">{{ book.title }}</td><td>{{ book.author }}</td><td>{{ book.category }}</td><td>{{ book.total_copies }}</td><td>{{ book.available_copies }}</td><td><span class="badge {{ 'green-badge' if book.available_copies else 'orange-badge' }}">{{ 'Available' if book.available_copies else 'All issued' }}</span></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty-state"><div>▤</div><h3>No books added yet</h3><p>Add your first book to get started.</p><a class="btn btn-primary" href="{{ url_for('add_book') }}">＋ Add Book</a></div>{% endif %}
+</section>
+{% endblock %}

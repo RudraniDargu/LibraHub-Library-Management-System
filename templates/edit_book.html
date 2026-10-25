@@ -1,0 +1,76 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Edit Book</h1>
+        <p>Update the details of this book.</p>
+    </div>
+    <a href="{{ url_for('books') }}" class="btn btn-secondary">Cancel</a>
+</div>
+
+<div class="card">
+    <form method="POST">
+        <div class="form-group">
+            <label for="title">Book Title *</label>
+            <input type="text" id="title" name="title"
+                   value="{{ book.get('title', '') }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="author">Author *</label>
+            <input type="text" id="author" name="author"
+                   value="{{ book.get('author', '') }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="isbn">ISBN</label>
+            <input type="text" id="isbn" name="isbn"
+                   value="{{ book.get('isbn', '') }}">
+        </div>
+
+        <div class="form-group">
+            <label for="category">Category</label>
+            <input type="text" id="category" name="category"
+                   value="{{ book.get('category', '') }}">
+        </div>
+
+        <div class="form-group">
+            <label for="publisher">Publisher</label>
+            <input type="text" id="publisher" name="publisher"
+                   value="{{ book.get('publisher', '') }}">
+        </div>
+
+        <div class="form-group">
+            <label for="year">Publication Year</label>
+            <input type="number" id="year" name="year"
+                   min="0" value="{{ book.get('year') or '' }}">
+        </div>
+
+        <div class="form-group">
+            <label for="quantity">Total Quantity *</label>
+            <input type="number" id="quantity" name="quantity"
+                   min="1" value="{{ book.get('total_copies', 1) }}"
+                   required>
+            <small>Quantity cannot be less than the number of copies currently issued.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="shelf">Shelf / Location</label>
+            <input type="text" id="shelf" name="shelf"
+                   value="{{ book.get('shelf', '') }}">
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description"
+                      rows="4">{{ book.get('description', '') }}</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Save Changes
+        </button>
+    </form>
+</div>
+{% endblock %}

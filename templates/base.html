@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Libra Library{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="app-body">
+{% if session.get('is_admin') %}
+<aside class="sidebar">
+  <a class="brand" href="{{ url_for('index') }}"><span class="brand-icon">▤</span><span>Libra<span class="brand-light">Hub</span></span></a>
+  <nav class="nav">
+    <a class="{% if request.endpoint == 'index' %}active{% endif %}" href="{{ url_for('index') }}">⌂ <span>Overview</span></a>
+    <a class="{% if request.endpoint in ['add_book','edit_book'] %}active{% endif %}" href="{{ url_for('add_book') }}">＋ <span>Add Books</span></a>
+    <a class="{% if request.endpoint == 'books' %}active{% endif %}" href="{{ url_for('books') }}">▤ <span>View Books</span></a>
+    <a class="{% if request.endpoint == 'members' %}active{% endif %}" href="{{ url_for('members') }}">♙ <span>Members</span></a>
+    <a class="{% if request.endpoint == 'transactions' %}active{% endif %}" href="{{ url_for('transactions') }}">⇄ <span>Transactions</span></a>
+    <a class="{% if request.endpoint in ['settings','profile','change_password'] %}active{% endif %}" href="{{ url_for('settings') }}">⚙ <span>Settings</span></a>
+  </nav>
+  <form class="logout-form" action="{{ url_for('logout') }}" method="post">
+    <button class="logout-button" type="submit">↪ <span>Logout</span></button>
+  </form>
+</aside>
+{% endif %}
+<main class="{% if session.get('is_admin') %}main-content{% else %}auth-page{% endif %}">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}<div class="flash-stack">{% for category, message in messages %}<div class="flash {{ category }}" role="alert">{{ message }}</div>{% endfor %}</div>{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+
+<!-- Load Chart.js for the availability chart -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Load your project's JavaScript -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
