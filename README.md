@@ -13,7 +13,7 @@
 
 ## Default local login
 - Username: `admin`
-- Password: `LibraAdmin@123`
+- Password: `admin`
 
 You can override the login with environment variables `LIBRA_ADMIN_USERNAME` and `LIBRA_ADMIN_PASSWORD`.
 
